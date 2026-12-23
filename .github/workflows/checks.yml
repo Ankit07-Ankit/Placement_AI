@@ -18,8 +18,8 @@ jobs:
       - name: Smoke test the container
         run: |
           docker run -d --name placementai-test -p 127.0.0.1:4173:4173 placementai-guest
-          trap 'docker rm -f placementai-test' EXIT
-          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4173/ >/dev/null
+          trap 'docker logs placementai-test; docker rm -f placementai-test' EXIT
+          curl --retry 20 --retry-all-errors --retry-delay 1 --max-time 5 -fsS http://127.0.0.1:4173/ >/dev/null
           curl -fsS http://127.0.0.1:4173/api/account/status | grep '"signedIn":false'
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4173/api/account/profile)" = 401
           curl -fsS -H 'Content-Type: application/json' -d '{"task":"explain","question":0}' http://127.0.0.1:4173/api/tutor/generate | grep '"mode":"reference"'
