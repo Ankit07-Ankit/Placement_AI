@@ -1,0 +1,25 @@
+name: PlacementAI academic checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm test
+      - run: node scripts/prepare-civilian-preview.mjs
+      - run: docker build -t placementai-guest .
+      - name: Smoke test the container
+        run: |
+          docker run -d --name placementai-test -p 127.0.0.1:4173:4173 placementai-guest
+          trap 'docker rm -f placementai-test' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4173/ >/dev/null
+          curl -fsS http://127.0.0.1:4173/api/account/status | grep '"signedIn":false'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4173/api/account/profile)" = 401
+          curl -fsS -H 'Content-Type: application/json' -d '{"task":"explain","question":0}' http://127.0.0.1:4173/api/tutor/generate | grep '"mode":"reference"'
