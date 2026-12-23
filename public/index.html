@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PlacementAI – Career workspace</title><meta name="description" content="Practice interviews, review your resume, and build your career skills."><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=26"></head><body class="auth-locked">
+<section id="authGate" class="auth-gate" aria-label="PlacementAI account access">
+  <div class="auth-brand-panel"><div class="brand auth-brand"><span class="logo">✳</span><div>Placement<span>AI</span><small>CAREER STUDIO</small></div></div>
+    <div class="auth-brand-copy"><span class="auth-kicker">YOUR CAREER WORKSPACE</span><h1>Make your next<br>move count.</h1><p>Prepare for placements with role-based interviews, resume reviews and a personal learning roadmap.</p>
+    <div class="auth-preview"><div class="auth-preview-head"><div class="auth-mini-icon">◉</div><div><strong>Mock interview</strong><small>Software Developer</small></div></div><div class="auth-preview-line"></div><div class="auth-preview-line short"></div><div class="auth-preview-bottom"><span>Practice at your own pace</span><span class="auth-check">✓</span></div></div></div>
+    <small class="auth-footer">PlacementAI · Career preparation</small>
+  </div>
+  <div class="auth-right"><div class="auth-box"><div class="auth-mobile-brand">✳ PlacementAI</div>
+    <div class="auth-tabs" role="tablist" aria-label="Account action"><button id="loginTab" role="tab" aria-selected="true">Sign in</button><button id="registerTab" role="tab" aria-selected="false">Create account</button></div>
+    <h1 id="authTitle">Welcome back</h1><p id="authSubtitle">Sign in to your PlacementAI workspace.</p>
+    <div id="authStatus" class="auth-notice" role="status">Connecting to authentication…</div>
+    <form id="authForm" class="auth-form">
+      <div id="authNameWrap" hidden><label for="authName">Full name</label><input id="authName" maxlength="60" autocomplete="name" placeholder="Your name" disabled></div>
+      <label for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required disabled>
+      <div id="authPasswordWrap"><label for="authPassword">Password</label><div class="password-field"><input id="authPassword" type="password" minlength="6" autocomplete="current-password" placeholder="Enter your password" required disabled><button type="button" id="showPassword" aria-label="Show password" disabled>Show</button></div></div>
+      <div class="auth-inline"><button type="button" id="forgotPassword" class="link">Forgot password?</button></div>
+      <button id="authSubmit" class="primary auth-submit" disabled>Sign in with email</button>
+    </form>
+    <div id="authGoogleWrap"><div class="auth-divider"><span></span>or continue with<span></span></div><button class="auth-google" id="googleLogin" disabled><span class="g-mark">G</span> Continue with Google</button></div>
+    <a class="secondary auth-demo" id="siteLogin" hidden href="/signin-with-chatgpt?return_to=%2F%3Faccount%3Dsite" target="_top">Continue with ChatGPT</a>
+    <button class="secondary auth-demo" id="phoneLogin" type="button" disabled>Phone login · test setup pending</button>
+    <section id="phonePanel" hidden class="auth-form">
+      <p class="auth-fine">Test mode only. Enter an authorized fictional test number from Firebase. Real SMS is not enabled for this project.</p>
+      <label for="phoneNumber">Test phone number</label><input id="phoneNumber" type="tel" autocomplete="off" placeholder="+1 650 555 0100">
+      <div id="phoneCaptcha"></div>
+      <button class="secondary" id="phoneSend" type="button">Request test code</button>
+      <div id="phoneCodeWrap" hidden><label for="phoneCode">Verification code</label><input id="phoneCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><button id="phoneVerify" class="primary" type="button">Verify code</button></div>
+      <button class="link" type="button" id="phoneBack">Back to sign in</button>
+    </section>
+    <button class="secondary auth-demo" id="demoLogin">Continue as guest</button>
+    <p id="authFinePrint" class="auth-fine">Sign in to keep a separate practice profile, or continue as a guest. Signed-in practice summaries sync across devices. Guest data stays on this device.</p>
+  </div></div>
+</section>
+<aside id="sidebar"><div class="brand"><span class="logo">✳</span><div>Placement<span>AI</span><small>CAREER STUDIO</small></div></div><div class="workspace"><div class="avatar">S</div><div><strong>Career workspace</strong><small>All practice tools</small></div></div><nav id="nav"></nav><div class="side-bottom"><button data-page="settings" class="nav-item"><span>⚙</span> Settings</button><button type="button" class="user account-trigger" id="sideAccount" aria-label="Open account menu" aria-expanded="false" aria-controls="accountMenu"><span class="avatar profile" id="sideAvatar">S</span><span class="user-details"><strong id="profileName">Student</strong><small id="profileType">Practice account</small></span><span class="account-chevron" aria-hidden="true">⌃</span></button></div></aside>
+<div class="shell"><header><button class="mobile" id="mobile">☰</button><div class="crumb"><span>Workspace</span><b> / </b><strong id="crumb">Overview</strong></div><div class="head-actions"><span class="demo" role="status"><i></i><span id="syncStatus">Guest · local data</span></span><button class="icon-button" id="help" title="Help">?</button><button id="accountLogout" class="secondary account-logout">Sign in</button><button type="button" class="avatar profile account-trigger" id="topAvatar" aria-label="Open account menu" aria-expanded="false" aria-controls="accountMenu">S</button></div></header><main id="main"></main><footer>PlacementAI · Your career preparation workspace <span>Practice feedback is educational, not a hiring decision.</span></footer></div><div id="accountMenu" class="account-menu" hidden aria-label="Account options">
+<div class="account-menu-summary"><div class="avatar profile" id="menuAvatar">S</div><div><strong id="menuName">Student</strong><small id="menuStatus">Guest account</small></div></div>
+<button data-page="profile"><span aria-hidden="true">♙</span> My profile</button>
+<button data-page="analytics"><span aria-hidden="true">▥</span> My progress</button>
+<button data-page="settings"><span aria-hidden="true">⚙</span> Account settings</button>
+<button id="menuSync"><span aria-hidden="true">↻</span> Sync my data</button>
+<button id="menuExport"><span aria-hidden="true">⇩</span> Download practice data</button>
+<div class="account-menu-divider"></div><button id="menuAuth"><span aria-hidden="true">⇥</span> <span id="menuAuthLabel">Sign in</span></button>
+</div><div id="toast" role="status"></div>
+<script src="question-data.js"></script><script src="academic-data.js"></script><script src="academic.js?v=11"></script><script src="prep.js?v=10"></script><script src="papers.js?v=25"></script><script src="study-data.js?v=12"></script><script src="study.js?v=12"></script><script src="coach.js?v=17"></script><script src="learning-quality.js?v=23"></script><script src="insights.js?v=25"></script><script src="free-tutor.js?v=21"></script><script src="upgrade-core.js?v=27"></script><script src="upgrade.js?v=27"></script><script src="app.js?v=26"></script><script type="module" src="auth.js?v=24"></script></body></html>

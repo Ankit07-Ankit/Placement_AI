@@ -1,0 +1,12 @@
+.git
+node_modules
+dist
+.wrangler
+.sites-runtime
+preview-public
+.env*
+.dev.vars*
+*.pem
+*.sqlite
+*.db
+.openai

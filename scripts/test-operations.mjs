@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {operationsApi} from '../server/operations.mjs';
+let reads=0;
+const env={OPERATIONS_ADMIN_EMAIL:'owner@example.test',DB:{prepare(sql){reads++;assert.match(sql,/SELECT COUNT\(\*\) AS count FROM tutor_requests/);return {bind(day){assert.match(day,/^\d{4}-\d{2}-\d{2}$/);return {first:async()=>({count:23})}}}}}};
+const req=(email,uid='mock',method='GET')=>new Request('https://example.test/api/operations/status',{method,headers:{...(uid?{'oai-authenticated-user-id':uid}:{}),...(email?{'oai-authenticated-user-email':email}:{})}});
+assert.equal((await operationsApi(req(null,null),env)).status,403);
+assert.equal((await operationsApi(req('other@example.test'),env)).status,403);
+assert.equal((await operationsApi(req('owner@example.test',null),env)).status,403);
+assert.equal((await operationsApi(req('owner@example.test'),{})).status,403);
+assert.equal((await operationsApi(req('owner@example.test','mock','POST'),env)).status,405);
+assert.equal(reads,0);
+const r=await operationsApi(req('OWNER@example.test'),env);assert.equal(r.status,200);assert.equal((await r.json()).requestsLastSevenDays,'20–29');assert.equal(reads,1);
+console.log('Owner-only aggregate telemetry, denial of anonymous/non-owner, and no row disclosure passed.');

@@ -1,0 +1,13 @@
+import vm from 'node:vm';
+import fs from 'node:fs';
+const read=p=>fs.readFileSync(p,'utf8');
+const context=vm.createContext({});
+for(const f of ['question-data.js','academic-data.js','study-data.js'])vm.runInContext(read('public/'+f),context);
+const source=read('public/app.js').match(/^const testBank=.*\n^testBank\.push\(.*\);/m)?.[0];
+if(!source)throw Error('Bank not found');
+vm.runInContext(source,context);
+const blocked=/\b(ssb|afcat|nda|cds|tat|wat|gto|ppdt|military|armed forces|combat|weapon|recruitment|enlistment|officer selection|selection board)\b/i;
+const rows=vm.runInContext('testBank',context).filter(q=>![q[0],q[1],q[4],q[2][q[3]]].some(v=>blocked.test(v))).map(q=>({topic:q[0],question:q[1],answer:q[2][q[3]],explanation:q[4]}));
+if(rows.length<100)throw Error('Incomplete bank');
+fs.writeFileSync('server/tutor-bank.json',JSON.stringify(rows));
+console.log('Academic reference rows:',rows.length);
