@@ -1,0 +1,39 @@
+name: Import verified PlacementAI v27 source
+on:
+  push:
+    paths:
+      - '.github/workflows/import-v27.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify archive and import source
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '5b19d38a37dead748b6ad5df55efd90fbbd322c352b334a5da197fab5a52d1ac  PlacementAI_v27_GitHub_Source.zip' | sha256sum -c -
+          if test -f package.json; then
+            echo 'Source already imported; no changes made.'
+            exit 0
+          fi
+          temp=$(mktemp -d)
+          trap 'rm -rf "$temp"' EXIT
+          unzip -q PlacementAI_v27_GitHub_Source.zip -d "$temp"
+          test -f "$temp/PlacementAI/package.json"
+          test -f "$temp/PlacementAI/public/index.html"
+          # Workflow files are installed separately via the GitHub editor.
+          rm -rf "$temp/PlacementAI/.github"
+          cp -a "$temp/PlacementAI/." .
+          git add --all
+          git diff --cached --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Extract verified PlacementAI v27 source tree'
+          git push origin HEAD:main
